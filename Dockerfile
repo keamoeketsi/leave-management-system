@@ -1,14 +1,28 @@
-# Use official OpenJDK 17 image
-FROM eclipse-temurin:17-jdk-alpine
+# Stage 1: Build the JAR
+FROM maven:3.9.3-eclipse-temurin-17 AS build
 
-# Set working directory inside the container
 WORKDIR /app
 
-# Copy the built JAR into the container
-COPY target/leave-management-system-1.0-SNAPSHOT.jar app.jar
+# Copy only Maven config first for caching
+COPY pom.xml .
+RUN mvn dependency:go-offline
 
-# Expose the port Spring Boot will run on
+# Copy source code
+COPY src ./src
+
+# Build JAR without running tests
+RUN mvn clean package -DskipTests
+
+# Stage 2: Run the JAR
+FROM eclipse-temurin:17-jdk-alpine
+
+WORKDIR /app
+
+# Copy the JAR from the build stage
+COPY --from=build /app/target/leave-management-system-1.0-SNAPSHOT.jar app.jar
+
+# Expose port
 EXPOSE 8080
 
 # Run the JAR
-ENTRYPOINT ["java","-jar","app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
