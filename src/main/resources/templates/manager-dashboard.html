@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Manager Dashboard — Leave Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a th:href="@{/dashboard}" class="navbar-brand">🏢 Leave<span>Manager</span></a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/dashboard}" class="nav-link active">Dashboard</a></li>
+        <li><a th:href="@{/leave/apply}" class="nav-link">Apply Leave</a></li>
+        <li><a th:href="@{/leave/history}" class="nav-link">My History</a></li>
+        <li><a th:href="@{/leave/reports}" class="nav-link">Reports</a></li>
+    </ul>
+    <div style="display:flex; align-items:center;">
+        <span class="nav-user" th:text="${user.fullName}">Manager Name</span>
+        <a th:href="@{/logout}" class="btn-logout">Sign Out</a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <!-- Header -->
+    <div class="page-header">
+        <h1>Manager Dashboard</h1>
+        <p>Logged in as <strong th:text="${user.fullName}">Thabo Dlamini</strong> &mdash; Review and action pending leave requests.</p>
+    </div>
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Pending Requests</div>
+            <div class="stat-value" th:text="${pendingRequests.size()}">0</div>
+        </div>
+        <div class="stat-card grey-accent">
+            <div class="stat-label">My Requests</div>
+            <div class="stat-value" th:text="${requests.size()}">0</div>
+        </div>
+    </div>
+
+    <!-- Pending Leave Requests -->
+    <div class="card">
+        <div class="card-header">
+            <h2>⏳ Pending Leave Requests</h2>
+            <span style="font-size:0.85rem; color:var(--grey-mid);"
+                  th:text="${pendingRequests.size()} + ' awaiting review'">0 awaiting review</span>
+        </div>
+        <div class="table-wrapper">
+            <div th:if="${#lists.isEmpty(pendingRequests)}" class="empty-state">
+                <div class="icon">✅</div>
+                <p>All caught up! No pending leave requests at the moment.</p>
+            </div>
+            <table th:unless="${#lists.isEmpty(pendingRequests)}">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Days</th>
+                        <th>Reason</th>
+                        <th>Applied On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="req : ${pendingRequests}">
+                        <td th:text="${req.user.fullName}">Employee</td>
+                        <td th:text="${req.leaveType}">Annual</td>
+                        <td th:text="${req.startDate}">2025-01-01</td>
+                        <td th:text="${req.endDate}">2025-01-05</td>
+                        <td th:text="${req.numberOfDays}">5</td>
+                        <td th:text="${req.reason}">Reason</td>
+                        <td th:text="${#temporals.format(req.appliedOn,'dd MMM yyyy')}">01 Jan 2025</td>
+                        <td>
+                            <form th:action="@{/leave/approve}" method="post" style="display:inline;">
+                                <input type="hidden" name="requestId" th:value="${req.id}"/>
+                                <button type="submit" class="btn btn-approve">Approve</button>
+                            </form>
+                            <form th:action="@{/leave/reject}" method="post" style="display:inline; margin-left:0.4rem;">
+                                <input type="hidden" name="requestId" th:value="${req.id}"/>
+                                <button type="submit" class="btn btn-reject">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- My Own Requests -->
+    <div class="card">
+        <div class="card-header">
+            <h2>My Leave Requests</h2>
+            <a th:href="@{/leave/apply}" class="btn btn-sm btn-primary">+ Apply</a>
+        </div>
+        <div class="table-wrapper">
+            <div th:if="${#lists.isEmpty(requests)}" class="empty-state">
+                <div class="icon">📋</div>
+                <p>You have not submitted any leave requests.</p>
+            </div>
+            <table th:unless="${#lists.isEmpty(requests)}">
+                <thead>
+                    <tr>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Days</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="req : ${requests}">
+                        <td th:text="${req.leaveType}">Annual</td>
+                        <td th:text="${req.startDate}">2025-01-01</td>
+                        <td th:text="${req.endDate}">2025-01-05</td>
+                        <td th:text="${req.numberOfDays}">5</td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(req.status)}"
+                                  th:text="${req.status}">PENDING</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    &copy; 2025 Leave Management System
+</footer>
+
+</body>
+</html>

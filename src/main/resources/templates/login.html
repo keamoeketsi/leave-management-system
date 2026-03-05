@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login — Leave Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="login-page">
+    <div class="login-box">
+        <div class="login-logo">
+            <div style="font-size:2.8rem; margin-bottom:0.3rem;">🏢</div>
+            <h2>Leave Management</h2>
+            <div class="login-divider"></div>
+            <p>Sign in to your account to continue</p>
+        </div>
+
+        <div th:if="${param.error}" class="alert alert-error">
+            Invalid username or password. Please try again.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success">
+            You have been logged out successfully.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus/>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required/>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.75rem; font-size:1rem; margin-top:0.5rem;">
+                Sign In
+            </button>
+        </form>
+
+        <div style="margin-top: 1.8rem; padding: 1rem; background: #f5f5f5; border-radius: 6px;">
+            <p style="font-size: 0.78rem; color: #757575; font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">Demo Credentials</p>
+            <div style="font-size: 0.8rem; color: #4a4a4a; line-height: 1.7;">
+                <div>👩‍💼 <strong>Admin:</strong> admin / admin123</div>
+                <div>👨‍💼 <strong>Manager:</strong> manager / manager123</div>
+                <div>👩‍💻 <strong>Employee:</strong> employee / employee123</div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

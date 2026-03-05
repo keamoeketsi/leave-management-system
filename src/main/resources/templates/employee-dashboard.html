@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Employee Dashboard — Leave Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a th:href="@{/dashboard}" class="navbar-brand">🏢 Leave<span>Manager</span></a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/dashboard}" class="nav-link active">Dashboard</a></li>
+        <li><a th:href="@{/leave/apply}" class="nav-link">Apply Leave</a></li>
+        <li><a th:href="@{/leave/history}" class="nav-link">My History</a></li>
+    </ul>
+    <div style="display:flex; align-items:center;">
+        <span class="nav-user" th:text="${user.fullName}">Employee Name</span>
+        <a th:href="@{/logout}" class="btn-logout">Sign Out</a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <!-- Header -->
+    <div class="page-header">
+        <h1>👋 Welcome back, <span th:text="${user.fullName}">Keamogetswe Moeketsi</span></h1>
+        <p>Here is a summary of your leave activity.</p>
+    </div>
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Requests</div>
+            <div class="stat-value" th:text="${requests.size()}">0</div>
+        </div>
+        <div class="stat-card grey-accent">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value"
+                 th:text="${#lists.size(requests.?[status == 'PENDING'])}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Approved</div>
+            <div class="stat-value"
+                 th:text="${#lists.size(requests.?[status == 'APPROVED'])}">0</div>
+        </div>
+        <div class="stat-card grey-accent">
+            <div class="stat-label">Rejected</div>
+            <div class="stat-value"
+                 th:text="${#lists.size(requests.?[status == 'REJECTED'])}">0</div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Quick Actions</h2>
+        </div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a th:href="@{/leave/apply}" class="btn btn-primary">📝 Apply for Leave</a>
+            <a th:href="@{/leave/history}" class="btn btn-secondary">📋 View My History</a>
+        </div>
+    </div>
+
+    <!-- Recent Requests -->
+    <div class="card">
+        <div class="card-header">
+            <h2>My Recent Requests</h2>
+            <a th:href="@{/leave/history}" class="btn btn-sm btn-secondary">View All</a>
+        </div>
+        <div class="table-wrapper">
+            <div th:if="${#lists.isEmpty(requests)}" class="empty-state">
+                <div class="icon">📋</div>
+                <p>No leave requests yet. <a th:href="@{/leave/apply}" style="color:var(--maroon);">Apply for leave</a> to get started.</p>
+            </div>
+            <table th:unless="${#lists.isEmpty(requests)}">
+                <thead>
+                    <tr>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Days</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="req : ${requests}">
+                        <td th:text="${req.leaveType}">Annual</td>
+                        <td th:text="${req.startDate}">2025-01-01</td>
+                        <td th:text="${req.endDate}">2025-01-05</td>
+                        <td th:text="${req.numberOfDays}">5</td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(req.status)}"
+                                  th:text="${req.status}">PENDING</span>
+                        </td>
+                        <td th:text="${req.reason}">Reason</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    &copy; 2025 Leave Management System
+</footer>
+
+</body>
+</html>

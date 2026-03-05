@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Reports — Leave Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a th:href="@{/dashboard}" class="navbar-brand">🏢 Leave<span>Manager</span></a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/dashboard}" class="nav-link">Dashboard</a></li>
+        <li><a th:href="@{/leave/apply}" class="nav-link">Apply Leave</a></li>
+        <li><a th:href="@{/leave/history}" class="nav-link">History</a></li>
+        <li><a th:href="@{/leave/reports}" class="nav-link active">Reports</a></li>
+    </ul>
+    <div style="display:flex; align-items:center;">
+        <a th:href="@{/logout}" class="btn-logout">Sign Out</a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-header">
+        <h1>📊 Leave Reports</h1>
+        <p>Summary of all leave activity across the organisation.</p>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Requests</div>
+            <div class="stat-value" th:text="${total}">0</div>
+        </div>
+        <div class="stat-card grey-accent">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" th:text="${pending}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Approved</div>
+            <div class="stat-value" th:text="${approved}">0</div>
+        </div>
+        <div class="stat-card grey-accent">
+            <div class="stat-label">Rejected</div>
+            <div class="stat-value" th:text="${rejected}">0</div>
+        </div>
+    </div>
+
+    <!-- Visual breakdown -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Request Breakdown</h2>
+        </div>
+
+        <div th:if="${total == 0}" class="empty-state">
+            <div class="icon">📊</div>
+            <p>No data available yet. Reports will appear once leave requests are submitted.</p>
+        </div>
+
+        <div th:unless="${total == 0}">
+            <!-- Approval Rate bar -->
+            <div style="margin-bottom: 1.5rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+                    <span style="font-size:0.88rem; font-weight:600; color:var(--grey-dark);">Approval Rate</span>
+                    <span style="font-size:0.88rem; color:var(--grey-mid);"
+                          th:text="${total > 0 ? #numbers.formatInteger(approved * 100 / total, 1) + '%' : '0%'}">0%</span>
+                </div>
+                <div style="background:var(--grey-light); border-radius:4px; height:10px; overflow:hidden;">
+                    <div style="background:var(--maroon); height:100%;"
+                         th:style="${'width: ' + (total > 0 ? approved * 100 / total : 0) + '%'}"></div>
+                </div>
+            </div>
+
+            <!-- Rejection Rate bar -->
+            <div style="margin-bottom: 1.5rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+                    <span style="font-size:0.88rem; font-weight:600; color:var(--grey-dark);">Rejection Rate</span>
+                    <span style="font-size:0.88rem; color:var(--grey-mid);"
+                          th:text="${total > 0 ? #numbers.formatInteger(rejected * 100 / total, 1) + '%' : '0%'}">0%</span>
+                </div>
+                <div style="background:var(--grey-light); border-radius:4px; height:10px; overflow:hidden;">
+                    <div style="background:var(--grey-mid); height:100%;"
+                         th:style="${'width: ' + (total > 0 ? rejected * 100 / total : 0) + '%'}"></div>
+                </div>
+            </div>
+
+            <!-- Pending Rate bar -->
+            <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+                    <span style="font-size:0.88rem; font-weight:600; color:var(--grey-dark);">Pending Rate</span>
+                    <span style="font-size:0.88rem; color:var(--grey-mid);"
+                          th:text="${total > 0 ? #numbers.formatInteger(pending * 100 / total, 1) + '%' : '0%'}">0%</span>
+                </div>
+                <div style="background:var(--grey-light); border-radius:4px; height:10px; overflow:hidden;">
+                    <div style="background:#ffc107; height:100%;"
+                         th:style="${'width: ' + (total > 0 ? pending * 100 / total : 0) + '%'}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="card">
+        <div class="card-header"><h2>Quick Actions</h2></div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a th:href="@{/dashboard}" class="btn btn-primary">Back to Dashboard</a>
+            <a th:href="@{/leave/history}" class="btn btn-secondary">View Leave History</a>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    &copy; 2025 Leave Management System
+</footer>
+
+</body>
+</html>

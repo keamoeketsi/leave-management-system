@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Apply for Leave — Leave Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a th:href="@{/dashboard}" class="navbar-brand">🏢 Leave<span>Manager</span></a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/dashboard}" class="nav-link">Dashboard</a></li>
+        <li><a th:href="@{/leave/apply}" class="nav-link active">Apply Leave</a></li>
+        <li><a th:href="@{/leave/history}" class="nav-link">My History</a></li>
+    </ul>
+    <div style="display:flex; align-items:center;">
+        <a th:href="@{/logout}" class="btn-logout">Sign Out</a>
+    </div>
+</nav>
+
+<div class="page-wrapper" style="max-width: 680px;">
+    <div class="page-header">
+        <h1>📝 Apply for Leave</h1>
+        <p>Fill in the details below to submit your leave request.</p>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+
+    <div class="card">
+        <form th:action="@{/leave/apply}" method="post">
+
+            <div class="form-group">
+                <label for="leaveType">Leave Type</label>
+                <select id="leaveType" name="leaveType" required>
+                    <option value="" disabled selected>Select leave type...</option>
+                    <option value="Annual Leave">Annual Leave</option>
+                    <option value="Sick Leave">Sick Leave</option>
+                    <option value="Family Responsibility Leave">Family Responsibility Leave</option>
+                    <option value="Maternity Leave">Maternity Leave</option>
+                    <option value="Paternity Leave">Paternity Leave</option>
+                    <option value="Study Leave">Study Leave</option>
+                    <option value="Emergency Leave">Emergency Leave</option>
+                    <option value="Unpaid Leave">Unpaid Leave</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" required/>
+                </div>
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate" name="endDate" required/>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason for Leave</label>
+                <textarea id="reason" name="reason" rows="4"
+                          placeholder="Please provide a brief reason for your leave request..."
+                          required></textarea>
+            </div>
+
+            <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+                <a th:href="@{/dashboard}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info box -->
+    <div class="alert alert-info" style="margin-top: 1rem;">
+        <strong>💡 Note:</strong> Leave requests are subject to managerial approval. Ensure you apply with sufficient notice.
+    </div>
+</div>
+
+<footer class="footer">
+    &copy; 2025 Leave Management System
+</footer>
+
+<script>
+    // Auto-validate that end date >= start date
+    const startInput = document.getElementById('startDate');
+    const endInput   = document.getElementById('endDate');
+    startInput.addEventListener('change', () => {
+        if (endInput.value && endInput.value < startInput.value) {
+            endInput.value = startInput.value;
+        }
+        endInput.min = startInput.value;
+    });
+</script>
+
+</body>
+</html>

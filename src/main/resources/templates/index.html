@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Leave Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Minimal top bar -->
+<nav style="background: rgba(92,0,0,0.95); padding: 0.6rem 2rem; display:flex; justify-content:flex-end; align-items:center;">
+    <a th:href="@{/login}" class="btn-outline" style="font-size:0.9rem; padding:0.5rem 1.3rem;">Sign In</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>🏢 Leave Management System</h1>
+    <p>Streamline leave requests, approvals, and tracking — all in one place.</p>
+    <div class="hero-buttons">
+        <a th:href="@{/login}" class="btn-filled">Get Started</a>
+        <a th:href="@{/login}" class="btn-outline">Learn More</a>
+    </div>
+</section>
+
+<!-- Features -->
+<div class="features">
+    <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Submit Requests</h3>
+        <p>Easily apply for annual, sick, or emergency leave with a simple online form.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Approve &amp; Reject</h3>
+        <p>Managers review and action leave requests quickly, keeping teams aligned.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Reporting</h3>
+        <p>Administrators gain insights into leave trends and workforce availability.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Role-Based Access</h3>
+        <p>Employees, managers, and admins each see only what is relevant to their role.</p>
+    </div>
+</div>
+
+<footer class="footer">
+    &copy; 2025 Leave Management System &mdash; All rights reserved
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Leave History — Leave Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a th:href="@{/dashboard}" class="navbar-brand">🏢 Leave<span>Manager</span></a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/dashboard}" class="nav-link">Dashboard</a></li>
+        <li><a th:href="@{/leave/apply}" class="nav-link">Apply Leave</a></li>
+        <li><a th:href="@{/leave/history}" class="nav-link active">My History</a></li>
+    </ul>
+    <div style="display:flex; align-items:center;">
+        <a th:href="@{/logout}" class="btn-logout">Sign Out</a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-header">
+        <h1>📋 My Leave History</h1>
+        <p>A complete record of all your leave requests.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>All Requests</h2>
+            <a th:href="@{/leave/apply}" class="btn btn-sm btn-primary">+ New Request</a>
+        </div>
+
+        <div class="table-wrapper">
+            <div th:if="${#lists.isEmpty(requests)}" class="empty-state">
+                <div class="icon">📂</div>
+                <p>You have not submitted any leave requests yet. <a th:href="@{/leave/apply}" style="color:var(--maroon);">Apply now</a>.</p>
+            </div>
+            <table th:unless="${#lists.isEmpty(requests)}">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Days</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="req, iterStat : ${requests}">
+                        <td th:text="${iterStat.count}">1</td>
+                        <td th:text="${req.leaveType}">Annual</td>
+                        <td th:text="${req.startDate}">2025-01-01</td>
+                        <td th:text="${req.endDate}">2025-01-05</td>
+                        <td th:text="${req.numberOfDays}">5</td>
+                        <td th:text="${req.reason}">Reason</td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(req.status)}"
+                                  th:text="${req.status}">PENDING</span>
+                        </td>
+                        <td th:text="${req.appliedOn != null ? #temporals.format(req.appliedOn,'dd MMM yyyy') : '-'}">01 Jan 2025</td>
+                        <td th:text="${req.comments != null ? req.comments : '-'}">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    &copy; 2025 Leave Management System
+</footer>
+
+</body>
+</html>
