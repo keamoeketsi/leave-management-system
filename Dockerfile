@@ -5,7 +5,7 @@ FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
 
 # Copy the built JAR into the container
-COPY target/leave-management-system-1.0-SNAPSHOT.jar app.jar
+COPY --from=build /app/target/leave-management-system-1.0-SNAPSHOT.jar app.jar
 
 # Expose the port Spring Boot will run on
 EXPOSE 8080
